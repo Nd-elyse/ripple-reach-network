@@ -70,7 +70,7 @@ export function PostCard({ post }: { post: FeedPost }) {
     const { error } = await supabase
       .from("comments")
       .insert({ post_id: post.id, profile_id: profile.id, body: comment.trim() });
-    if (error) return toast.error(error.message);
+    if (error) return void toast.error(error.message);
     if (post.author_id !== profile.id)
       await supabase.from("notifications").insert({
         profile_id: post.author_id,

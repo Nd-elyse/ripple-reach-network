@@ -64,7 +64,7 @@ function ProfilePage() {
       await supabase.from("follows").delete().eq("follower_id", me.id).eq("following_id", p.id);
     } else {
       const { error } = await supabase.from("follows").insert({ follower_id: me.id, following_id: p.id });
-      if (error) return toast.error(error.message);
+      if (error) return void toast.error(error.message);
       await supabase.from("notifications").insert({ profile_id: p.id, actor_id: me.id, type: "follow", body: "started following you" });
     }
     void stats.refetch();
@@ -86,7 +86,7 @@ function ProfilePage() {
     }
     const id = crypto.randomUUID();
     const { error } = await supabase.from("conversations").insert({ id });
-    if (error) return toast.error(error.message);
+    if (error) return void toast.error(error.message);
     await supabase.from("conversation_participants").insert({ conversation_id: id, profile_id: me.id });
     await supabase.from("conversation_participants").insert({ conversation_id: id, profile_id: p.id });
     navigate({ to: "/messages", search: { c: id } });
