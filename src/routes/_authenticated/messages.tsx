@@ -9,7 +9,7 @@ import { UserAvatar } from "@/components/UserAvatar";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/_authenticated/messages")({
-  validateSearch: (s: Record<string, unknown>) => ({ c: typeof s.c === "string" ? s.c : undefined }),
+  validateSearch: (s: Record<string, unknown>) => ({ c: typeof s["c"] === "string" ? (s["c"] as string) : undefined }),
   head: () => ({ meta: [{ title: "Messages — SocialPro" }] }),
   component: Messages,
 });

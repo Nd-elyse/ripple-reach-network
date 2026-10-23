@@ -28,7 +28,7 @@ function CreatePost() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!profile || !user) return;
-    if (!file && !caption.trim()) return toast.error("Add a photo, video or caption");
+    if (!file && !caption.trim()) return void toast.error("Add a photo, video or caption");
     setBusy(true);
     try {
       const media_url = file ? await uploadMedia(file, user.id) : null;

@@ -30,7 +30,7 @@ function Admin() {
     queryFn: async () => {
       const tables = ["profiles", "posts", "comments", "campaigns", "clients"] as const;
       const res = await Promise.all(tables.map((t) => supabase.from(t).select("id", { count: "exact", head: true })));
-      return tables.map((t, i) => [t, res[i].count ?? 0] as const);
+      return tables.map((t, i) => [t, res[i]?.count ?? 0] as const);
     },
   });
 
@@ -39,7 +39,7 @@ function Admin() {
 
   const toggleSuspend = async (p: Profile) => {
     const { error } = await supabase.from("profiles").update({ is_suspended: !p.is_suspended }).eq("id", p.id);
-    if (error) return toast.error(error.message);
+    if (error) return void toast.error(error.message);
     toast.success(p.is_suspended ? "User restored" : "User suspended");
     void users.refetch();
   };
