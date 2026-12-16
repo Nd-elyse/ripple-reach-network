@@ -5,9 +5,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { PROFILE_FIELDS, timeAgo, type MiniProfile } from "@/lib/social";
 import { UserAvatar } from "@/components/UserAvatar";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/_authenticated/notifications")({
-  head: () => ({ meta: [{ title: "Notifications — SocialPro" }] }),
+  head: () => ({ meta: pageMeta("Notifications — SocialPro", "See recent activity, follows and interactions from your SocialPro community.") }),
   component: Notifications,
 });
 

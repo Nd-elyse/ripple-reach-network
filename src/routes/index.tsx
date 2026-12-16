@@ -2,15 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Users, MessageCircle, CalendarDays, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "SocialPro — Social network & social media marketing" },
-      { name: "description", content: "Share posts, chat, follow creators and manage marketing campaigns for clients — all in SocialPro." },
-      { property: "og:title", content: "SocialPro — Social network & marketing platform" },
-      { property: "og:description", content: "Share, connect and grow your brand with SocialPro." },
-    ],
+    meta: pageMeta("SocialPro — Social network & social media marketing", "Share posts, chat, follow creators and manage marketing campaigns for clients — all in SocialPro."),
   }),
   component: Landing,
 });

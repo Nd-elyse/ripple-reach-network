@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,15 +6,11 @@ import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
-    meta: [
-      { title: "Sign in — SocialPro" },
-      { name: "description", content: "Sign in or create your SocialPro account." },
-      { property: "og:title", content: "Sign in — SocialPro" },
-      { property: "og:description", content: "Sign in or create your SocialPro account." },
-    ],
+    meta: pageMeta("Sign in — SocialPro", "Sign in or create your SocialPro account."),
   }),
   component: AuthPage,
 });
@@ -49,7 +45,7 @@ function AuthPage() {
         email,
         password,
         options: {
-          emailRedirectTo: window.location.origin + "/feed",
+          emailRedirectTo: window.location.origin + "/auth",
           data: { full_name: fullName, username: username.toLowerCase().replace(/[^a-z0-9_]/g, "") },
         },
       });
@@ -69,7 +65,7 @@ function AuthPage() {
       <div className="brand-gradient hidden flex-col justify-between p-12 text-primary-foreground md:flex">
         <span className="font-display text-2xl font-bold">SocialPro</span>
         <div>
-          <h1 className="font-display text-5xl font-bold leading-tight">Connect. Create. Grow.</h1>
+          <h1 className="font-display text-5xl font-bold leading-tight">Create. Connect. Grow.</h1>
           <p className="mt-4 max-w-md text-lg opacity-90">
             A social network and marketing studio in one place — share moments, chat with friends, and run campaigns for your clients.
           </p>
@@ -103,14 +99,15 @@ function AuthPage() {
             <Label htmlFor="pw">Password</Label>
             <Input id="pw" type="password" minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
+          {mode === "in" && <Button asChild variant="link" className="h-auto p-0"><Link to="/forgot-password">Forgot password?</Link></Button>}
           <Button type="submit" className="w-full" disabled={busy}>
             {mode === "in" ? "Sign in" : "Sign up"}
           </Button>
           <p className="text-center text-sm text-muted-foreground">
             {mode === "in" ? "New here?" : "Already have an account?"}{" "}
-            <button type="button" className="font-semibold text-primary" onClick={() => setMode(mode === "in" ? "up" : "in")}>
+            <Button type="button" variant="link" className="h-auto p-0 font-semibold" onClick={() => setMode(mode === "in" ? "up" : "in")}>
               {mode === "in" ? "Create an account" : "Sign in"}
-            </button>
+            </Button>
           </p>
         </form>
       </div>

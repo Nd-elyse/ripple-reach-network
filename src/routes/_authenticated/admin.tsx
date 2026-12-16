@@ -6,9 +6,10 @@ import { useAuth, type Profile } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { UserAvatar } from "@/components/UserAvatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin — SocialPro" }] }),
+  head: () => ({ meta: pageMeta("Admin — SocialPro", "Review SocialPro reports, manage users and oversee community moderation.") }),
   component: Admin,
 });
 

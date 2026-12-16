@@ -13,9 +13,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/_authenticated/u/$username")({
-  head: ({ params }) => ({ meta: [{ title: `@${params.username} — SocialPro` }] }),
+  head: ({ params }) => ({ meta: pageMeta(`@${params.username} — SocialPro`, `View @${params.username}’s profile and posts on SocialPro.`) }),
   component: ProfilePage,
 });
 

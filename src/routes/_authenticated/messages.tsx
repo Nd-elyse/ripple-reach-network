@@ -7,10 +7,12 @@ import { useAuth } from "@/lib/auth";
 import { PROFILE_FIELDS, timeAgo, type MiniProfile } from "@/lib/social";
 import { UserAvatar } from "@/components/UserAvatar";
 import { Input } from "@/components/ui/input";
+import { z } from "zod";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/_authenticated/messages")({
-  validateSearch: (s: Record<string, unknown>) => ({ c: typeof s["c"] === "string" ? (s["c"] as string) : undefined }),
-  head: () => ({ meta: [{ title: "Messages — SocialPro" }] }),
+  validateSearch: z.object({ c: z.string().optional() }),
+  head: () => ({ meta: pageMeta("Messages — SocialPro", "Keep in touch with your SocialPro community through private conversations.") }),
   component: Messages,
 });
 

@@ -8,9 +8,10 @@ import { uploadMedia } from "@/lib/social";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/_authenticated/create")({
-  head: () => ({ meta: [{ title: "Create post — SocialPro" }] }),
+  head: () => ({ meta: pageMeta("Create post — SocialPro", "Share a photo, video or update with your SocialPro followers.") }),
   component: CreatePost,
 });
 

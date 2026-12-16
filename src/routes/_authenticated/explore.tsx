@@ -6,9 +6,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { POST_SELECT, PROFILE_FIELDS, useMediaUrl, type FeedPost, type MiniProfile } from "@/lib/social";
 import { Input } from "@/components/ui/input";
 import { UserAvatar } from "@/components/UserAvatar";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/_authenticated/explore")({
-  head: () => ({ meta: [{ title: "Explore — SocialPro" }] }),
+  head: () => ({ meta: pageMeta("Explore — SocialPro", "Find people, creators, businesses and hashtagged posts on SocialPro.") }),
   component: Explore,
 });
 

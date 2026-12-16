@@ -14,6 +14,7 @@ import {
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { UserAvatar } from "./UserAvatar";
+import { Button } from "@/components/ui/button";
 
 export function AppShell() {
   const { profile, isAdmin, signOut } = useAuth();
@@ -25,10 +26,11 @@ export function AppShell() {
     enabled: !!profile,
     refetchInterval: 15000,
     queryFn: async () => {
+      if (!profile) return 0;
       const { count } = await supabase
         .from("notifications")
         .select("id", { count: "exact", head: true })
-        .eq("profile_id", profile!.id)
+        .eq("profile_id", profile.id)
         .eq("is_read", false);
       return count ?? 0;
     },
@@ -102,9 +104,9 @@ export function AppShell() {
               <p className="truncate text-sm font-semibold">{profile.full_name}</p>
               <p className="truncate text-xs text-muted-foreground">@{profile.username}</p>
             </div>
-            <button onClick={handleSignOut} aria-label="Sign out" className="p-1 text-muted-foreground hover:text-foreground">
+            <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sign out" title="Sign out" className="text-muted-foreground hover:text-foreground">
               <LogOut className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
         )}
       </aside>
@@ -113,9 +115,11 @@ export function AppShell() {
         <span className="font-display text-lg font-bold">
           Social<span className="text-primary">Pro</span>
         </span>
-        <button onClick={handleSignOut} aria-label="Sign out">
-          <LogOut className="h-5 w-5 text-muted-foreground" />
-        </button>
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="icon" asChild><Link to="/dashboard" aria-label="Marketing" title="Marketing"><BarChart3 /></Link></Button>
+          {isAdmin && <Button variant="ghost" size="icon" asChild><Link to="/admin" aria-label="Admin" title="Admin"><Shield /></Link></Button>}
+          <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sign out" title="Sign out"><LogOut className="text-muted-foreground" /></Button>
+        </div>
       </header>
 
       <main className="pb-20 md:ml-60 md:pb-0">
@@ -124,12 +128,12 @@ export function AppShell() {
 
       <nav className="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t bg-background py-2 md:hidden">
         {items.slice(0, 5).map((i) => (
-          <Link key={i.to} to={i.to} className="p-2 text-muted-foreground" activeProps={{ className: "text-primary" }}>
+          <Link key={i.to} to={i.to} aria-label={i.label} title={i.label} className="p-2 text-muted-foreground" activeProps={{ className: "text-primary" }}>
             <i.icon className="h-6 w-6" />
           </Link>
         ))}
         {profile && (
-          <Link to="/u/$username" params={{ username: profile.username }} className="p-2 text-muted-foreground" activeProps={{ className: "text-primary" }}>
+          <Link to="/u/$username" params={{ username: profile.username }} aria-label="Profile" title="Profile" className="p-2 text-muted-foreground" activeProps={{ className: "text-primary" }}>
             <User className="h-6 w-6" />
           </Link>
         )}

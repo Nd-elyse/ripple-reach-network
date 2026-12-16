@@ -6,9 +6,10 @@ import { POST_SELECT, PROFILE_FIELDS, type FeedPost, type MiniProfile } from "@/
 import { PostCard } from "@/components/PostCard";
 import { UserAvatar } from "@/components/UserAvatar";
 import { Skeleton } from "@/components/ui/skeleton";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/_authenticated/feed")({
-  head: () => ({ meta: [{ title: "Home feed — SocialPro" }] }),
+  head: () => ({ meta: pageMeta("Home feed — SocialPro", "Discover the latest posts, creators and businesses in your SocialPro community.") }),
   component: Feed,
 });
 
